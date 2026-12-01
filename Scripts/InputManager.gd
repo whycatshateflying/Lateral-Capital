@@ -40,10 +40,14 @@ func HandleLeftClick(event):
 func HandleMiddleClick(event):
 	if !event.is_pressed():
 		return
-	var currentMousePos = get_viewport().get_mouse_position()	# Finds the mouse position rn instead of using mousePos cause otherwise it lags like half a frame
-	var containerBelowMouse = RaycastCheck(currentMousePos, COLLISION_MASK_CARD_CONTAINER)
-	if containerBelowMouse:
-		containerBelowMouse.Shuffle()
+	var currentMousePos = get_viewport().get_mouse_position()
+	var card = RaycastCheck(currentMousePos, COLLISION_MASK_CARD)
+	if card:
+		CardManager.FlipCard(card)
+	#var currentMousePos = get_viewport().get_mouse_position()	# Finds the mouse position rn instead of using mousePos cause otherwise it lags like half a frame
+	#var containerBelowMouse = RaycastCheck(currentMousePos, COLLISION_MASK_CARD_CONTAINER)
+	#if containerBelowMouse:
+		#containerBelowMouse.Shuffle()
 
 func HandleRightClick(event):
 	if !event.is_pressed():

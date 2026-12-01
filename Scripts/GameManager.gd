@@ -15,6 +15,7 @@ var gameState: int = GAME_STATES.INACTIVE
 var handCount = 6 # Number of cards in hand
 var playerHand = []
 var discardPile
+var lastHand = []
 var enemyHandsQueue = []
 
 # Called when the node enters the scene tree for the first time.
@@ -27,18 +28,18 @@ func _process(delta: float) -> void:
 	if gameState == GAME_STATES.AWAITING_PLAYER:
 		if playerHand.cardsInContainer.size() == 0:
 			SetGameState(GAME_STATES.AI)
-			print("Player hand is empty!")
-		print("Awaiting player...")
+			#print("Player hand is empty!")
+		#print("Awaiting player...")
 		return
 	if EnemyManager.ai_timer > 0:
-		print("Waiting for ai timer! now at " + str(EnemyManager.ai_timer))
+		#print("Waiting for ai timer! now at " + str(EnemyManager.ai_timer))
 		EnemyManager.ai_timer -= delta
 		return
 	if enemyHandsQueue.size() == 0:
 		SetGameState(GAME_STATES.AWAITING_PLAYER)
 		return
 
-	var intendedHand = EnemyManager.ReturnBestMove(enemyHandsQueue[0].cardsInContainer)
+	var intendedHand = EnemyManager.BestMove(enemyHandsQueue[0].cardsInContainer, {"cards" = lastHand})
 	enemyHandsQueue.remove_at(0)
 	if intendedHand.size() == 0:
 		return
@@ -47,6 +48,12 @@ func _process(delta: float) -> void:
 
 # Instantiate cards and add them to a cardContainer acting as the player hand
 func SetupCards():
+	for i in range(14):		# i starts at 0 and increases by 1 till exclusive hitting the end of 14
+		for j in range(GameVariables.SUITS.size()):
+			var newCard = CardManager.CreateCard(GameVariables.screenSize, i+1, j)
+			print ("created " + newCard.name + "! It's a " + str(newCard.value) + " of " + ["Spades", "Hearts", "Clubs", "Diamonds"][newCard.suit])
+			
+		
 	playerHand = CARD_CONTAINER_SCENE.instantiate()
 	CardManager.add_child(playerHand)
 	playerHand.Setup({"name" = "Player Hand", 
@@ -167,6 +174,7 @@ func PlaceCards(cards):
 		for card in cardsCopy:
 			CardManager.SelectCard(card, false)
 		return
+	lastHand = cards.duplicate()
 	print(cardsCopy)
 	for card in cardsCopy:
 		CardManager.SelectCard(card, false)
