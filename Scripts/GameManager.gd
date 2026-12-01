@@ -2,6 +2,7 @@ extends Node
 
 @onready var CardManager: Node = $CardManager
 @onready var MainMenu: Node2D = $MainMenu
+@onready var EnemyManager: Node = $EnemyManager
 @onready var MainButtons: VBoxContainer = $MainMenu/MainButtons
 @onready var Credits: VBoxContainer = $MainMenu/Credits
 @onready var OpenMenuButton: TextureButton = $OpenMenuButton
