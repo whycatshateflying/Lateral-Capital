@@ -80,6 +80,7 @@ func GetCardWithHighestZ(cards):
 
 func _on_play_button_pressed() -> void:
 	GameManager.GoToPlay()
+	GameManager.StartGame()
 
 func _on_exit_pressed() -> void:
 	GameManager.QuitGame()
@@ -94,4 +95,6 @@ func _on_open_menu_button_pressed() -> void:
 	GameManager.GoToMainMenu()
 
 func _on_play_cards_button_pressed() -> void:
-	GameManager.PlaceCards()
+	if GameManager.gameState == GameManager.GAME_STATES.AWAITING_PLAYER and CardManager.cardsSelected.size():
+		GameManager.PlaceCards(CardManager.cardsSelected)
+		GameManager.SetGameState(GameManager.GAME_STATES.AI)

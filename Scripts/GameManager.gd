@@ -10,13 +10,40 @@ extends Node
 @onready var Title: TextureRect = $MainMenu/Title
 const CARD_SCENE = preload("uid://cgqekym10df1u")
 const CARD_CONTAINER_SCENE = preload("uid://vmpq4admagaw")
+enum GAME_STATES {INACTIVE, AWAITING_PLAYER, AI}
+var gameState: int = GAME_STATES.INACTIVE
 var handCount = 6 # Number of cards in hand
-var playerHand
+var playerHand = []
 var discardPile
+var enemyHandsQueue = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GoToMainMenu()
+
+func _process(delta: float) -> void:
+	if gameState == GAME_STATES.INACTIVE:
+		return
+	if gameState == GAME_STATES.AWAITING_PLAYER:
+		if playerHand.cardsInContainer.size() == 0:
+			SetGameState(GAME_STATES.AI)
+			print("Player hand is empty!")
+		print("Awaiting player...")
+		return
+	if EnemyManager.ai_timer > 0:
+		print("Waiting for ai timer! now at " + str(EnemyManager.ai_timer))
+		EnemyManager.ai_timer -= delta
+		return
+	if enemyHandsQueue.size() == 0:
+		SetGameState(GAME_STATES.AWAITING_PLAYER)
+		return
+
+	var intendedHand = EnemyManager.ReturnBestMove(enemyHandsQueue[0].cardsInContainer)
+	enemyHandsQueue.remove_at(0)
+	if intendedHand.size() == 0:
+		return
+	EnemyManager.ai_timer = GameVariables.AI_WAIT_TIME
+	PlaceCards(intendedHand)
 
 # Instantiate cards and add them to a cardContainer acting as the player hand
 func SetupCards():
@@ -28,23 +55,23 @@ func SetupCards():
 					"preStock" = 6,
 					"scaleSelfX" = true,
 					"scale" = .3,})
-
+	
 	var enemyHand1 = CARD_CONTAINER_SCENE.instantiate()
 	CardManager.add_child(enemyHand1)
 	enemyHand1.Setup({"name" = "Enemy Hand 1",
-					"position" = Vector2(GameVariables.screenSize.x/2, enemyHand1.GetHeight()/2),
+					"position" = Vector2(enemyHand1.GetHeight()/2, GameVariables.screenSize.y/2),
 					"maxCardsInSelf" = handCount,
-					"rotation" = PI,
+					"rotation" = PI/2,
 					"canSelectCardsIn" = false,
 					"preStock" = handCount,
 					"faceDown" = true})
-	
+
 	var enemyHand2 = CARD_CONTAINER_SCENE.instantiate()
 	CardManager.add_child(enemyHand2)
 	enemyHand2.Setup({"name" = "Enemy Hand 2",
-					"position" = Vector2(enemyHand2.GetHeight()/2, GameVariables.screenSize.y/2),
+					"position" = Vector2(GameVariables.screenSize.x/2, enemyHand2.GetHeight()/2),
 					"maxCardsInSelf" = handCount,
-					"rotation" = PI/2,
+					"rotation" = PI,
 					"canSelectCardsIn" = false,
 					"preStock" = handCount,
 					"faceDown" = true})
@@ -59,6 +86,8 @@ func SetupCards():
 					"preStock" = handCount,
 					"faceDown" = true})
 	
+	EnemyManager.enemyHands.append_array([enemyHand1, enemyHand2, enemyHand3])
+	
 	discardPile = CARD_CONTAINER_SCENE.instantiate()
 	discardPile.scale.x = 1
 	CardManager.add_child(discardPile)
@@ -69,6 +98,18 @@ func SetupCards():
 					"pile" = true,
 					"scaleSelfX" = false,
 					"scale" = .1,})
+
+func SetGameState(newGameState):
+	if newGameState == GAME_STATES.AI:
+		EnemyManager.ai_timer = GameVariables.AI_WAIT_TIME
+		enemyHandsQueue.append_array(EnemyManager.enemyHands)
+	gameState = newGameState
+
+func ResetGameVariables():
+	GameVariables.revolution = false
+	SetGameState(GAME_STATES.INACTIVE)
+	enemyHandsQueue = []
+	EnemyManager.enemyHands = []
 
 # Hide everything, remove cards/cardContainers from existence
 func Cleanup():
@@ -87,6 +128,7 @@ func CleanupGame():
 		count -= 1
 	for card in CardManager.allCards:
 		push_error("Could not unload " + card.name + "!")
+	ResetGameVariables()
 	
 	var allCardContainersCopy = CardManager.allCardContainers
 	count = allCardContainersCopy.size()
@@ -97,6 +139,9 @@ func CleanupGame():
 		push_error("Could not unload " + container.name + "!")
 	playerHand = null
 	discardPile = null
+
+func StartGame():
+	SetGameState(GAME_STATES.AWAITING_PLAYER)
 
 func GoToMainMenu():
 	Cleanup()
@@ -115,16 +160,17 @@ func GoToCredits():
 
 func QuitGame():
 	get_tree().quit()
-	
-func PlaceCards():
-	var cardsSelectedCopy = CardManager.cardsSelected.duplicate()
-	if !CheckViableHand(cardsSelectedCopy):
-		for card in cardsSelectedCopy:
+
+func PlaceCards(cards):
+	var cardsCopy = cards.duplicate()
+	if !CheckViableHand(cardsCopy):
+		for card in cardsCopy:
 			CardManager.SelectCard(card, false)
 		return
-	for card in cardsSelectedCopy:
+	print(cardsCopy)
+	for card in cardsCopy:
 		CardManager.SelectCard(card, false)
-		playerHand.DrawCardToContainer(discardPile, card)
+		card.inContainer.DrawCardToContainer(discardPile, card)
 
 func CheckViableHand(_cards):
 	return true
