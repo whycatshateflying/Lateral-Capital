@@ -26,8 +26,7 @@ func Setup(options := {}):
 	AddScale(options.get("scaleSelfX", false), options.get("scale", 0))
 	faceDown = options.get("faceDown", faceDown)
 	pile = options.get("pile", pile)
-	for i in range(options.get("preStock", 0)):
-		var card = CardManager.CreateCard()
+	for card in options.get("preStock", []):
 		TryAddCard(card)
 
 func _process(_delta: float) -> void:

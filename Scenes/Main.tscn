@@ -67,11 +67,10 @@ theme_override_font_sizes/font_size = 80
 text = "Back"
 
 [node name="OpenMenuButton" type="TextureButton" parent="GameManager" unique_id=445656840]
-visible = false
 texture_filter = 1
-offset_left = 1764.0
+offset_left = 1612.0
 offset_top = 28.0
-offset_right = 1892.0
+offset_right = 1740.0
 offset_bottom = 156.0
 texture_normal = ExtResource("5_v1gob")
 

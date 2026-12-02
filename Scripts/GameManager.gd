@@ -12,7 +12,7 @@ const CARD_SCENE = preload("uid://cgqekym10df1u")
 const CARD_CONTAINER_SCENE = preload("uid://vmpq4admagaw")
 enum GAME_STATES {INACTIVE, AWAITING_PLAYER, AI}
 var gameState: int = GAME_STATES.INACTIVE
-var handCount = 6 # Number of cards in hand
+var handCount = 14 # Number of cards in hand
 var playerHand = []
 var discardPile
 var lastHand = []
@@ -48,29 +48,40 @@ func _process(delta: float) -> void:
 
 # Instantiate cards and add them to a cardContainer acting as the player hand
 func SetupCards():
-	for i in range(14):		# i starts at 0 and increases by 1 till exclusive hitting the end of 14
+	var newCard
+	for i in range(13):		# i starts at 0 and increases by 1 till exclusive hitting the end of 14
 		for j in range(GameVariables.SUITS.size()):
-			var newCard = CardManager.CreateCard(GameVariables.screenSize, i+1, j)
-			print ("created " + newCard.name + "! It's a " + str(newCard.value) + " of " + ["Spades", "Hearts", "Clubs", "Diamonds"][newCard.suit])
-			
-		
+			newCard = CardManager.CreateCard(GameVariables.screenSize, i+1, j)
+			print ("created " + newCard.name + "! It's a " + CardManager.CardToString(newCard))
+	newCard = CardManager.CreateCard(GameVariables.screenSize, 14, GameVariables.SUITS.SPADE)
+	print ("created " + newCard.name + "! It's a " + CardManager.CardToString(newCard))
+	newCard = CardManager.CreateCard(GameVariables.screenSize, 14, GameVariables.SUITS.HEART)
+	print ("created " + newCard.name + "! It's a " + CardManager.CardToString(newCard))
+	CardManager.allCards.shuffle()
+	var count = 0 
+	var handArrays = [[], [], [], []]
+	while count < CardManager.allCards.size():
+		handArrays[count%4].append(CardManager.allCards[count])
+		count += 1
+	
+	
 	playerHand = CARD_CONTAINER_SCENE.instantiate()
 	CardManager.add_child(playerHand)
 	playerHand.Setup({"name" = "Player Hand", 
 					"position" = Vector2(GameVariables.screenSize.x/2, GameVariables.screenSize.y - playerHand.GetHeight()/2),
 					"maxCardsInSelf" = handCount,
-					"preStock" = 6,
+					"preStock" = handArrays[0],
 					"scaleSelfX" = true,
-					"scale" = .3,})
+					"scale" = .2,})
 	
 	var enemyHand1 = CARD_CONTAINER_SCENE.instantiate()
 	CardManager.add_child(enemyHand1)
 	enemyHand1.Setup({"name" = "Enemy Hand 1",
-					"position" = Vector2(enemyHand1.GetHeight()/2, GameVariables.screenSize.y/2),
+					"position" = Vector2(enemyHand1.GetHeight()/2, GameVariables.screenSize.y/2-100),
 					"maxCardsInSelf" = handCount,
 					"rotation" = PI/2,
 					"canSelectCardsIn" = false,
-					"preStock" = handCount,
+					"preStock" = handArrays[1],
 					"faceDown" = true})
 
 	var enemyHand2 = CARD_CONTAINER_SCENE.instantiate()
@@ -80,17 +91,17 @@ func SetupCards():
 					"maxCardsInSelf" = handCount,
 					"rotation" = PI,
 					"canSelectCardsIn" = false,
-					"preStock" = handCount,
+					"preStock" = handArrays[2],
 					"faceDown" = true})
 	
 	var enemyHand3 = CARD_CONTAINER_SCENE.instantiate()
 	CardManager.add_child(enemyHand3)
 	enemyHand3.Setup({"name" = "Enemy Hand 3",
-					"position" = Vector2(GameVariables.screenSize.x - enemyHand3.GetHeight()/2, GameVariables.screenSize.y/2),
+					"position" = Vector2(GameVariables.screenSize.x - enemyHand3.GetHeight()/2, GameVariables.screenSize.y/2-100),
 					"maxCardsInSelf" = handCount,
 					"rotation" = 3*PI/2,
 					"canSelectCardsIn" = false,
-					"preStock" = handCount,
+					"preStock" = handArrays[3],
 					"faceDown" = true})
 	
 	EnemyManager.enemyHands.append_array([enemyHand1, enemyHand2, enemyHand3])

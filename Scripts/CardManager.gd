@@ -85,6 +85,9 @@ func SetCard(card, value = 1, suit = GameVariables.SUITS.SPADE):
 	card.get_node("CardImage/TEMPORARY s+v container/TEMPORARY value").text = str(value)
 	card.get_node("CardImage/TEMPORARY s+v container/TEMPORARY suit").text = ["Spade", "Heart", "Club", "Diamond"][suit]
 
+func CardToString(card):
+	return str(card.value) + " of " + ["Spade", "Heart", "Club", "Diamond"][card.suit]
+
 func AddScaleToCard(card, key, scale):
 	card.scaleModifiers[key] = scale
 	card.scale = Vector2(GameVariables.GAME_SCALE, GameVariables.GAME_SCALE)
