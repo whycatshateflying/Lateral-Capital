@@ -9,6 +9,7 @@ extends Node
 @onready var PlayCardsButton: TextureButton = $PlayCardsButton
 @onready var PassTurnButton: TextureButton = $PassTurnButton
 @onready var Title: TextureRect = $MainMenu/Title
+@onready var LastHandPlayed: Label = $"../LastHandPlayed"
 const CARD_SCENE = preload("uid://cgqekym10df1u")
 const CARD_CONTAINER_SCENE = preload("uid://vmpq4admagaw")
 enum GAME_STATES {INACTIVE, AWAITING_PLAYER, AI}
@@ -130,6 +131,18 @@ func ClearDiscardPile():
 	var count = discardPile.cardsInContainer.size()
 	while discardPile.cardsInContainer.size() > 0 && count > 0:
 		CardManager.UnloadCard(discardPile.cardsInContainer[0])
+	lastHand = []
+	LastHandPlayed.text = ""
+
+func HandToString(hand):
+	if hand.size() == 0:
+		return ""
+	var finalString = ""
+	finalString += ["One of a kind", "Two of a kind", "Three of a kind", "Four of a kind"][hand.size() - 1]
+	finalString += " "
+	finalString += ["Ace", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Jack", "Queen", "King", "Joker"][hand[0].value - 1]
+	finalString += "s"
+	return finalString
 
 func SetGameState(newGameState):
 	if newGameState == GAME_STATES.AI:
@@ -138,6 +151,8 @@ func SetGameState(newGameState):
 	gameState = newGameState
 
 func ResetGameVariables():
+	lastHand = []
+	LastHandPlayed.text = ""
 	GameVariables.revolution = false
 	SetGameState(GAME_STATES.INACTIVE)
 	enemyHandsQueue = []
@@ -152,6 +167,7 @@ func Cleanup():
 	ToMenuButtonVisibility(false)
 	PlayCardsButtonVisibility(false)
 	PassTurnButtonVisibility(false)
+	LastHandPlayedVisibility(false)
 
 func CleanupGame():
 	var allCardsCopy = CardManager.allCards
@@ -186,6 +202,7 @@ func GoToPlay():
 	ToMenuButtonVisibility(true)
 	PlayCardsButtonVisibility(true)
 	PassTurnButtonVisibility(true)
+	LastHandPlayedVisibility(true)
 	SetupCards()
 
 func GoToCredits():
@@ -202,6 +219,7 @@ func PlaceCards(cards):
 			CardManager.SelectCard(card, false)
 		return
 	lastHand = cards.duplicate()
+	LastHandPlayed.text = HandToString(lastHand)
 	print(cardsCopy)
 	for card in cardsCopy:
 		CardManager.SelectCard(card, false)
@@ -227,3 +245,6 @@ func PlayCardsButtonVisibility(visible):
 
 func PassTurnButtonVisibility(visible):
 	PassTurnButton.visible = visible
+
+func LastHandPlayedVisibility(visible):
+	LastHandPlayed.visible = visible

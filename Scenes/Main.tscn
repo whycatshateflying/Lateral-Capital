@@ -33,20 +33,50 @@ offset_right = 1174.0
 offset_bottom = 901.865
 theme_override_constants/separation = 20
 
-[node name="PlayButton" type="Button" parent="GameManager/MainMenu/MainButtons" unique_id=1830758701]
+[node name="PlayButton" type="TextureButton" parent="GameManager/MainMenu/MainButtons" unique_id=1708817339]
 layout_mode = 2
-theme_override_font_sizes/font_size = 80
+texture_normal = ExtResource("6_jw32o")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="GameManager/MainMenu/MainButtons/PlayButton" unique_id=998234764]
+layout_mode = 0
+offset_right = 408.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(0.83137256, 0.6666667, 0, 1)
+theme_override_font_sizes/font_size = 45
 text = "Play Game"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="CreditsButton" type="Button" parent="GameManager/MainMenu/MainButtons" unique_id=805880282]
+[node name="CreditsButton" type="TextureButton" parent="GameManager/MainMenu/MainButtons" unique_id=1819477919]
 layout_mode = 2
-theme_override_font_sizes/font_size = 80
+texture_normal = ExtResource("6_jw32o")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="GameManager/MainMenu/MainButtons/CreditsButton" unique_id=1194762989]
+layout_mode = 0
+offset_right = 408.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(0.83137256, 0.6666667, 0, 1)
+theme_override_font_sizes/font_size = 45
 text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Exit" type="Button" parent="GameManager/MainMenu/MainButtons" unique_id=146030131]
+[node name="Exit" type="TextureButton" parent="GameManager/MainMenu/MainButtons" unique_id=66950369]
 layout_mode = 2
-theme_override_font_sizes/font_size = 80
+texture_normal = ExtResource("6_jw32o")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="GameManager/MainMenu/MainButtons/Exit" unique_id=940962215]
+layout_mode = 0
+offset_right = 408.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(0.83137256, 0.6666667, 0, 1)
+theme_override_font_sizes/font_size = 45
 text = "Exit Game"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Credits" type="VBoxContainer" parent="GameManager/MainMenu" unique_id=408214428]
 visible = false
@@ -81,6 +111,16 @@ offset_right = 1714.0
 offset_bottom = 804.0
 texture_normal = ExtResource("6_jw32o")
 
+[node name="Label" type="Label" parent="GameManager/PlayCardsButton" unique_id=833562134]
+layout_mode = 0
+offset_right = 255.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(0.83137256, 0.6666667, 0, 1)
+theme_override_font_sizes/font_size = 45
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="PassTurnButton" type="TextureButton" parent="GameManager" unique_id=1111427615]
 offset_left = 215.0
 offset_top = 704.0
@@ -88,11 +128,31 @@ offset_right = 473.0
 offset_bottom = 804.0
 texture_normal = ExtResource("6_jw32o")
 
+[node name="Label" type="Label" parent="GameManager/PassTurnButton" unique_id=1339274629]
+layout_mode = 0
+offset_right = 255.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(0.83137256, 0.6666667, 0, 1)
+theme_override_font_sizes/font_size = 45
+text = "Pass"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="CardManager" type="Node" parent="GameManager" unique_id=387122420]
 script = ExtResource("1_uu6xs")
 
 [node name="EnemyManager" type="Node" parent="GameManager" unique_id=38785635]
 script = ExtResource("8_50glp")
+
+[node name="LastHandPlayed" type="Label" parent="." unique_id=676102037]
+offset_left = 1092.0
+offset_top = 437.0
+offset_right = 1246.0
+offset_bottom = 518.0
+theme_override_colors/font_color = Color(0.83137256, 0.6666667, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Three of a kind 10s"
+autowrap_mode = 2
 
 [connection signal="pressed" from="GameManager/MainMenu/MainButtons/PlayButton" to="InputManager" method="_on_play_button_pressed"]
 [connection signal="pressed" from="GameManager/MainMenu/MainButtons/CreditsButton" to="InputManager" method="_on_credits_button_pressed"]

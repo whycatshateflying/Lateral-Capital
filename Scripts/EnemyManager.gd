@@ -12,6 +12,8 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func valueEval(card1, card2): # Returns true if card1 is greater than or equal to card2
+	if !card2:
+		return true
 	if card1.value == 14:
 		return true
 	if card2.value == 14:
