@@ -88,6 +88,8 @@ func BestMove(enemyHand: Array, tableState: Dictionary) -> Array: # To finally f
 	
 	# If no legal moves exist, pass
 	if legalMoves.is_empty():
+		GameVariables.passThreshold -= 1
+		print(GameVariables.passThreshold)
 		return []
 		
 	var bestMoveArray = []

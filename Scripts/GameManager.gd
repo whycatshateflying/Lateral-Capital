@@ -7,6 +7,7 @@ extends Node
 @onready var Credits: VBoxContainer = $MainMenu/Credits
 @onready var OpenMenuButton: TextureButton = $OpenMenuButton
 @onready var PlayCardsButton: TextureButton = $PlayCardsButton
+@onready var PassTurnButton: TextureButton = $PassTurnButton
 @onready var Title: TextureRect = $MainMenu/Title
 const CARD_SCENE = preload("uid://cgqekym10df1u")
 const CARD_CONTAINER_SCENE = preload("uid://vmpq4admagaw")
@@ -26,16 +27,22 @@ func _process(delta: float) -> void:
 	if gameState == GAME_STATES.INACTIVE:
 		return
 	if gameState == GAME_STATES.AWAITING_PLAYER:
+		if GameVariables.passThreshold == 0:
+			ClearDiscardPile()
 		if playerHand.cardsInContainer.size() == 0:
 			SetGameState(GAME_STATES.AI)
 			#print("Player hand is empty!")
 		#print("Awaiting player...")
 		return
 	if EnemyManager.ai_timer > 0:
+		if GameVariables.passThreshold == 0:
+			ClearDiscardPile()
 		#print("Waiting for ai timer! now at " + str(EnemyManager.ai_timer))
 		EnemyManager.ai_timer -= delta
 		return
 	if enemyHandsQueue.size() == 0:
+		if GameVariables.passThreshold == 0:
+			ClearDiscardPile()
 		SetGameState(GAME_STATES.AWAITING_PLAYER)
 		return
 
@@ -118,6 +125,12 @@ func SetupCards():
 					"scaleSelfX" = false,
 					"scale" = .1,})
 
+func ClearDiscardPile():
+	GameVariables.passThreshold = 3
+	var count = discardPile.cardsInContainer.size()
+	while discardPile.cardsInContainer.size() > 0 && count > 0:
+		CardManager.UnloadCard(discardPile.cardsInContainer[0])
+
 func SetGameState(newGameState):
 	if newGameState == GAME_STATES.AI:
 		EnemyManager.ai_timer = GameVariables.AI_WAIT_TIME
@@ -138,6 +151,7 @@ func Cleanup():
 	CreditsVisibility(false)
 	ToMenuButtonVisibility(false)
 	PlayCardsButtonVisibility(false)
+	PassTurnButtonVisibility(false)
 
 func CleanupGame():
 	var allCardsCopy = CardManager.allCards
@@ -171,6 +185,7 @@ func GoToPlay():
 	Cleanup()
 	ToMenuButtonVisibility(true)
 	PlayCardsButtonVisibility(true)
+	PassTurnButtonVisibility(true)
 	SetupCards()
 
 func GoToCredits():
@@ -209,3 +224,6 @@ func TitleVisibility(visible):
 
 func PlayCardsButtonVisibility(visible):
 	PlayCardsButton.visible = visible
+
+func PassTurnButtonVisibility(visible):
+	PassTurnButton.visible = visible

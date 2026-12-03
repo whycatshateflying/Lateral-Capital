@@ -81,6 +81,13 @@ offset_right = 1714.0
 offset_bottom = 804.0
 texture_normal = ExtResource("6_jw32o")
 
+[node name="PassTurnButton" type="TextureButton" parent="GameManager" unique_id=1111427615]
+offset_left = 215.0
+offset_top = 704.0
+offset_right = 473.0
+offset_bottom = 804.0
+texture_normal = ExtResource("6_jw32o")
+
 [node name="CardManager" type="Node" parent="GameManager" unique_id=387122420]
 script = ExtResource("1_uu6xs")
 
@@ -93,3 +100,4 @@ script = ExtResource("8_50glp")
 [connection signal="pressed" from="GameManager/MainMenu/Credits/BackFromCredits" to="InputManager" method="_on_back_from_credits_pressed"]
 [connection signal="pressed" from="GameManager/OpenMenuButton" to="InputManager" method="_on_open_menu_button_pressed"]
 [connection signal="pressed" from="GameManager/PlayCardsButton" to="InputManager" method="_on_play_cards_button_pressed"]
+[connection signal="pressed" from="GameManager/PassTurnButton" to="InputManager" method="_on_pass_turn_button_pressed"]
