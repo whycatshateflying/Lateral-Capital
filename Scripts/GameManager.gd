@@ -27,16 +27,22 @@ func _process(delta: float) -> void:
 	if gameState == GAME_STATES.INACTIVE:
 		return
 	if gameState == GAME_STATES.AWAITING_PLAYER:
+		if GameVariables.passThreshold == 0:
+			ClearDiscardPile()
 		if playerHand.cardsInContainer.size() == 0:
 			SetGameState(GAME_STATES.AI)
 			#print("Player hand is empty!")
 		#print("Awaiting player...")
 		return
 	if EnemyManager.ai_timer > 0:
+		if GameVariables.passThreshold == 0:
+			ClearDiscardPile()
 		#print("Waiting for ai timer! now at " + str(EnemyManager.ai_timer))
 		EnemyManager.ai_timer -= delta
 		return
 	if enemyHandsQueue.size() == 0:
+		if GameVariables.passThreshold == 0:
+			ClearDiscardPile()
 		SetGameState(GAME_STATES.AWAITING_PLAYER)
 		return
 
@@ -117,6 +123,12 @@ func SetupCards():
 					"pile" = true,
 					"scaleSelfX" = false,
 					"scale" = .1,})
+
+func ClearDiscardPile():
+	GameVariables.passThreshold = 3
+	var count = discardPile.cardsInContainer.size()
+	while discardPile.cardsInContainer.size() > 0 && count > 0:
+		CardManager.UnloadCard(discardPile.cardsInContainer[0])
 
 func SetGameState(newGameState):
 	if newGameState == GAME_STATES.AI:

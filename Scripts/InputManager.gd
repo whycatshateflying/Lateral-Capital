@@ -106,3 +106,5 @@ func _on_play_cards_button_pressed() -> void:
 func _on_pass_turn_button_pressed() -> void:
 	if GameManager.gameState == GameManager.GAME_STATES.AWAITING_PLAYER:
 		GameManager.SetGameState(GameManager.GAME_STATES.AI)
+		GameVariables.passThreshold -= 1
+		#print(GameVariables.passThreshold)
