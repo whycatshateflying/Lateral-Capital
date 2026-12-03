@@ -63,6 +63,7 @@ func SetupCards():
 	while count < CardManager.allCards.size():
 		handArrays[count%4].append(CardManager.allCards[count])
 		count += 1
+	CardManager.UpdateAllZIndexes()
 	
 	
 	playerHand = CARD_CONTAINER_SCENE.instantiate()
