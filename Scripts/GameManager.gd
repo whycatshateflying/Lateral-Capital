@@ -7,6 +7,7 @@ extends Node
 @onready var Credits: VBoxContainer = $MainMenu/Credits
 @onready var OpenMenuButton: TextureButton = $OpenMenuButton
 @onready var PlayCardsButton: TextureButton = $PlayCardsButton
+@onready var PassTurnButton: TextureButton = $PassTurnButton
 @onready var Title: TextureRect = $MainMenu/Title
 const CARD_SCENE = preload("uid://cgqekym10df1u")
 const CARD_CONTAINER_SCENE = preload("uid://vmpq4admagaw")
@@ -137,6 +138,7 @@ func Cleanup():
 	CreditsVisibility(false)
 	ToMenuButtonVisibility(false)
 	PlayCardsButtonVisibility(false)
+	PassTurnButtonVisibility(false)
 
 func CleanupGame():
 	var allCardsCopy = CardManager.allCards
@@ -170,6 +172,7 @@ func GoToPlay():
 	Cleanup()
 	ToMenuButtonVisibility(true)
 	PlayCardsButtonVisibility(true)
+	PassTurnButtonVisibility(true)
 	SetupCards()
 
 func GoToCredits():
@@ -208,3 +211,6 @@ func TitleVisibility(visible):
 
 func PlayCardsButtonVisibility(visible):
 	PlayCardsButton.visible = visible
+
+func PassTurnButtonVisibility(visible):
+	PassTurnButton.visible = visible
