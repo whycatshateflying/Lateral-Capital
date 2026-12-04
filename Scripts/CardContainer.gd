@@ -26,6 +26,7 @@ func Setup(options := {}):
 	AddScale(options.get("scaleSelfX", false), options.get("scale", 0))
 	faceDown = options.get("faceDown", faceDown)
 	pile = options.get("pile", pile)
+	get_node("CardContainerImage").visible = options.get("visible", get_node("CardContainerImage").visible)
 	for card in options.get("preStock", []):
 		TryAddCard(card)
 

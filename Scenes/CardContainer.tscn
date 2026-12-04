@@ -11,6 +11,7 @@ scale = Vector2(6, 1)
 script = ExtResource("1_ca1lr")
 
 [node name="CardContainerImage" type="Sprite2D" parent="." unique_id=1234801582]
+visible = false
 position = Vector2(7.987022e-06, 1.5377998e-05)
 texture = ExtResource("2_8pqlr")
 

@@ -124,6 +124,7 @@ func UnloadCard(card):
 	print("Unloading " + card.name + "!")
 	allCards.erase(card)
 	UpdateAllZIndexes()
+	cardsSelected.erase(card)
 	if card.inContainer:
 		card.inContainer.TryRemoveCard(card)
 	card.queue_free()

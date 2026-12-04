@@ -10,6 +10,8 @@ extends Node
 @onready var PassTurnButton: TextureButton = $PassTurnButton
 @onready var Title: TextureRect = $MainMenu/Title
 @onready var LastHandPlayed: Label = $"../LastHandPlayed"
+@onready var NoTableBackground: TextureRect = $"../NoTableBackground"
+@onready var TableBackground: TextureRect = $"../TableBackground"
 const CARD_SCENE = preload("uid://cgqekym10df1u")
 const CARD_CONTAINER_SCENE = preload("uid://vmpq4admagaw")
 enum GAME_STATES {INACTIVE, AWAITING_PLAYER, AI}
@@ -124,7 +126,8 @@ func SetupCards():
 					"canSelectCardsIn" = false,
 					"pile" = true,
 					"scaleSelfX" = false,
-					"scale" = .1,})
+					"scale" = .1,
+					"visible" = true,})
 
 func ClearDiscardPile():
 	GameVariables.passThreshold = 3
@@ -135,7 +138,7 @@ func ClearDiscardPile():
 	LastHandPlayed.text = ""
 
 func HandToString(hand):
-	if hand.size() == 0:
+	if hand.size() == 0 or hand.size() > 4:
 		return ""
 	var finalString = ""
 	finalString += ["One of a kind", "Two of a kind", "Three of a kind", "Four of a kind"][hand.size() - 1]
@@ -161,6 +164,7 @@ func ResetGameVariables():
 # Hide everything, remove cards/cardContainers from existence
 func Cleanup():
 	CleanupGame()
+	TableVisibility(false)
 	TitleVisibility(false)
 	MainButtonsVisibility(false)
 	CreditsVisibility(false)
@@ -203,6 +207,7 @@ func GoToPlay():
 	PlayCardsButtonVisibility(true)
 	PassTurnButtonVisibility(true)
 	LastHandPlayedVisibility(true)
+	TableVisibility(true)
 	SetupCards()
 
 func GoToCredits():
@@ -248,3 +253,7 @@ func PassTurnButtonVisibility(visible):
 
 func LastHandPlayedVisibility(visible):
 	LastHandPlayed.visible = visible
+
+func TableVisibility(visible):
+	TableBackground.visible = visible
+	NoTableBackground.visible = !visible
